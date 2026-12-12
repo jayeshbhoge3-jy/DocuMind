@@ -1,0 +1,95 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 514 >>
+stream
+BT
+/F1 10 Tf
+54 740 Td
+14 TL
+(DocuMind REST API Error Catalog - Authentication and CSRF Codes.) Tj T*
+() Tj T*
+(ERR-401-TOKEN-EXPIRED: Returned with HTTP 401 when the session JWT cookie is) Tj T*
+(missing, malformed, or past its 60-minute lifetime. Clients must re-authenticate at) Tj T*
+(POST /api/v1/auth/login.) Tj T*
+() Tj T*
+(ERR-403-CSRF-ORIGIN: Returned with HTTP 403 when a cookie-authenticated) Tj T*
+(state-changing mutation lacks a trusted Origin or Referer matching ALLOWED_ORIGINS.) Tj T*
+() Tj T*
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 546 >>
+stream
+BT
+/F1 10 Tf
+54 740 Td
+14 TL
+(DocuMind REST API Error Catalog - Throttling and Idempotency Codes.) Tj T*
+() Tj T*
+(ERR-429-RATE-QUOTA: Returned with HTTP 429 when a user exceeds 20 chat requests per) Tj T*
+(UTC minute or exhausts the 100,000 daily token cap. Callers must inspect Retry-After) Tj T*
+(\(bounded between 1 and 60 seconds for minute bursts\).) Tj T*
+() Tj T*
+(ERR-409-IDEMPOTENCY-CONFLICT: Returned with HTTP 409 when the same Idempotency-Key) Tj T*
+(header is reused with a different request payload fingerprint.) Tj T*
+() Tj T*
+ET
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 487 >>
+stream
+BT
+/F1 10 Tf
+54 740 Td
+14 TL
+(DocuMind REST API Error Catalog - Lease and Feedback Codes.) Tj T*
+() Tj T*
+(ERR-503-LEASE-LOST: Returned with HTTP 503 when an execution worker loses its) Tj T*
+(95-second dispatch lease prior to atomic turn commit, rolling back partial output.) Tj T*
+() Tj T*
+(ERR-422-INVALID-FEEDBACK-TARGET: Returned with HTTP 422 when a caller attempts to) Tj T*
+(submit thumbs feedback against a user-role message instead of an assistant response.) Tj T*
+() Tj T*
+ET
+
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000000888 00000 n 
+0000001014 00000 n 
+0000001611 00000 n 
+0000001737 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2275
+%%EOF

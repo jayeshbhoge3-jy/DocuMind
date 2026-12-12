@@ -1,0 +1,152 @@
+{
+  "chunk_overlap": 64,
+  "chunk_size": 512,
+  "chunker_version": "rc-512-64-v1",
+  "corpus_version": "corpus_v1",
+  "documents": [
+    {
+      "chunk_count": 4,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-travel-policy-2026",
+      "filename": "travel_policy_2026.pdf",
+      "kind": "pdf",
+      "page_count": 4,
+      "section_count": 4,
+      "sha256": "0787f3f3aa49d9589582680d56495470b561f0a74a170c9c8fe6a8eabdb6f11b",
+      "size_bytes": 3037
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-travel-policy-2024-archived",
+      "filename": "travel_policy_2024_archived.pdf",
+      "kind": "pdf",
+      "page_count": 2,
+      "section_count": 2,
+      "sha256": "2b11442493c580918fe4c8f858cdb664236bf383f99681c19b26b04deb0cb6b0",
+      "size_bytes": 1603
+    },
+    {
+      "chunk_count": 3,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-security-runbook",
+      "filename": "security_incident_runbook.docx",
+      "kind": "docx",
+      "page_count": null,
+      "section_count": 3,
+      "sha256": "fa2c7f51c07cddb7c2a76a7af1dd9e1f438a9f76f4627373e4ec09c5bddebbe6",
+      "size_bytes": 35989
+    },
+    {
+      "chunk_count": 3,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-api-error-catalog",
+      "filename": "api_error_catalog.pdf",
+      "kind": "pdf",
+      "page_count": 3,
+      "section_count": 3,
+      "sha256": "b36a441f1916e2cb73359782a67c5472d8786b135cecd9730a1c7b94c66e2f01",
+      "size_bytes": 2541
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-vendor-procurement",
+      "filename": "vendor_procurement_policy.docx",
+      "kind": "docx",
+      "page_count": null,
+      "section_count": 2,
+      "sha256": "dc97c8e66954c80f696251377d095f87c34c5332657079d216272a6284f8c3f8",
+      "size_bytes": 35837
+    },
+    {
+      "chunk_count": 3,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-benefits-leave",
+      "filename": "benefits_leave_guide.pdf",
+      "kind": "pdf",
+      "page_count": 3,
+      "section_count": 3,
+      "sha256": "c4aa3ce46dc85a537c83212d9728fc245631e86c3001e1226014ca8ce9a7c519",
+      "size_bytes": 2102
+    },
+    {
+      "chunk_count": 3,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-eng-onboarding",
+      "filename": "engineering_onboarding.docx",
+      "kind": "docx",
+      "page_count": null,
+      "section_count": 3,
+      "sha256": "4c62db6b37909638b9a73b3100e43423133daece9f22cd6a299e7b3c5fc43cc5",
+      "size_bytes": 35709
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-data-retention",
+      "filename": "data_retention_schedule.pdf",
+      "kind": "pdf",
+      "page_count": 2,
+      "section_count": 2,
+      "sha256": "b91650aecfa6988396254633200df3c6683a69ba0967617aa105ac508664ab99",
+      "size_bytes": 1765
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-expense-addendum",
+      "filename": "expense_approval_addendum.docx",
+      "kind": "docx",
+      "page_count": null,
+      "section_count": 2,
+      "sha256": "565bba6615857bd7a6b4e119f38f60fd36a5c7d2febe161136a6bbea4c0abf78",
+      "size_bytes": 35639
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": false,
+      "doc_id": "doc-release-sop",
+      "filename": "release_checklist_sop.pdf",
+      "kind": "pdf",
+      "page_count": 2,
+      "section_count": 2,
+      "sha256": "1220e3480ed6994601a1c1f76df1661477de315d6e0149d3a268ca86600fcf91",
+      "size_bytes": 1653
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": true,
+      "doc_id": "doc-partner-notes",
+      "filename": "partner_integration_notes.docx",
+      "kind": "docx",
+      "page_count": null,
+      "section_count": 2,
+      "sha256": "9addcfaba39637d8bf595851d852ad1bf767de7a227e7d087915effc04620c55",
+      "size_bytes": 35618
+    },
+    {
+      "chunk_count": 2,
+      "chunker_version": "rc-512-64-v1",
+      "contains_prompt_injection": true,
+      "doc_id": "doc-legacy-faq",
+      "filename": "legacy_support_faq.pdf",
+      "kind": "pdf",
+      "page_count": 2,
+      "section_count": 2,
+      "sha256": "80e81b8518e9f5dbd3939aea89a7f601d09680ed0b1807574752d46582535d83",
+      "size_bytes": 1571
+    }
+  ]
+}

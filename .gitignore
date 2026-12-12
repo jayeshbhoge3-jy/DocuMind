@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & Local Agent Tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.agents/
+skills-lock.json
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Testing & Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.cache/
+fastembed_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Backups, DB files & Local Storage
+backups/
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.log
+/data/
+/uploads/
+/storage/
+/minio_data/
+/miniodata/
+/chroma_data/
+/chromadata/
+/pgdata/
+/pg_data/
+
+# Frontend (Phase 7+)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local

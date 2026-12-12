@@ -1,0 +1,161 @@
+# DocuMind Docker Compose — local development
+# Usage: docker compose up
+# Starts: PostgreSQL, ChromaDB, MinIO, API, Worker
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: documind
+      POSTGRES_PASSWORD: documind
+      POSTGRES_DB: documind
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U documind"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  chromadb:
+    image: chromadb/chroma:0.5.23
+    ports:
+      - "8000:8000"
+    volumes:
+      - chromadata:/chroma/chroma
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
+      IS_PERSISTENT: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      uvicorn documind.api.app:create_app --factory
+      --host 0.0.0.0 --port 8080 --reload
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://documind:documind@postgres:5432/documind
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      OBJECT_STORE_ENDPOINT: http://minio:9000
+      OBJECT_STORE_PUBLIC_ENDPOINT: ${OBJECT_STORE_PUBLIC_ENDPOINT:-http://localhost:9000}
+      OBJECT_STORE_ACCESS_KEY: minioadmin
+      OBJECT_STORE_SECRET_KEY: minioadmin
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_MODEL_VERSION: ${EMBEDDING_MODEL_VERSION:-v1}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1536}
+      RERANKER_PROVIDER: ${RERANKER_PROVIDER:-fastembed}
+      RERANKER_MODEL: ${RERANKER_MODEL:-Xenova/ms-marco-MiniLM-L-6-v2}
+      RERANKER_CACHE_DIR: ${RERANKER_CACHE_DIR:-/app/.cache/fastembed}
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      LLM_ANSWER_MODEL: ${LLM_ANSWER_MODEL:-gpt-4o-mini}
+      LLM_REWRITE_MODEL: ${LLM_REWRITE_MODEL:-}
+      LLM_REWRITE_ENABLED: ${LLM_REWRITE_ENABLED:-true}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_REWRITE_MODEL: ${GROQ_REWRITE_MODEL:-openai/gpt-oss-20b}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-1024}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20.0}
+      LLM_COMPLETION_SAFETY_SECONDS: ${LLM_COMPLETION_SAFETY_SECONDS:-15.0}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-4}
+      LLM_STRICT_CITATIONS: ${LLM_STRICT_CITATIONS:-true}
+      RATE_LIMIT_CHAT_PER_MIN: ${RATE_LIMIT_CHAT_PER_MIN:-20}
+      DAILY_TOKEN_CAP: ${DAILY_TOKEN_CAP:-100000}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-a-32-byte-random-string}
+    volumes:
+      - ./src:/app/src:ro
+      - rerankercache:/app/.cache/fastembed
+    depends_on:
+      postgres:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python -m workers.ingest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://documind:documind@postgres:5432/documind
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      OBJECT_STORE_ENDPOINT: http://minio:9000
+      OBJECT_STORE_PUBLIC_ENDPOINT: ${OBJECT_STORE_PUBLIC_ENDPOINT:-http://localhost:9000}
+      OBJECT_STORE_ACCESS_KEY: minioadmin
+      OBJECT_STORE_SECRET_KEY: minioadmin
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_MODEL_VERSION: ${EMBEDDING_MODEL_VERSION:-v1}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1536}
+      RERANKER_PROVIDER: ${RERANKER_PROVIDER:-fastembed}
+      RERANKER_MODEL: ${RERANKER_MODEL:-Xenova/ms-marco-MiniLM-L-6-v2}
+      RERANKER_CACHE_DIR: ${RERANKER_CACHE_DIR:-/app/.cache/fastembed}
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      LLM_ANSWER_MODEL: ${LLM_ANSWER_MODEL:-gpt-4o-mini}
+      LLM_REWRITE_MODEL: ${LLM_REWRITE_MODEL:-}
+      LLM_REWRITE_ENABLED: ${LLM_REWRITE_ENABLED:-true}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_REWRITE_MODEL: ${GROQ_REWRITE_MODEL:-openai/gpt-oss-20b}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.1}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-1024}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20.0}
+      LLM_COMPLETION_SAFETY_SECONDS: ${LLM_COMPLETION_SAFETY_SECONDS:-15.0}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-4}
+      LLM_STRICT_CITATIONS: ${LLM_STRICT_CITATIONS:-true}
+      RATE_LIMIT_CHAT_PER_MIN: ${RATE_LIMIT_CHAT_PER_MIN:-20}
+      DAILY_TOKEN_CAP: ${DAILY_TOKEN_CAP:-100000}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-a-32-byte-random-string}
+    volumes:
+      - ./src:/app/src:ro
+      - rerankercache:/app/.cache/fastembed
+      - ./workers:/app/workers:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+volumes:
+  pgdata:
+  chromadata:
+  miniodata:
+  rerankercache:
